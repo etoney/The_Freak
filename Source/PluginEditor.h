@@ -3,6 +3,7 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <juce_dsp/juce_dsp.h>
 #include "PluginProcessor.h"
+#include "CDUpdate.h"
 #include "Rebel.h"
 
 class FreakLookAndFeel : public juce::LookAndFeel_V4
@@ -200,6 +201,8 @@ private:
     int selected = 0;
     std::vector<Plate> plates;
     juce::Rectangle<int> logoArea, badgeArea, crestArea, presetArea, stripeArea, linkArea, bandTitleArea;
+    // "UPDATE" lamp on the Castle Danger plate, shown when the site lists a newer version
+    cdupdate::Badge updateBadge { "freak", JucePlugin_VersionString, "https://castledangermusic.com/project/the-master-mix-system/#download" };
     int linkTick = 0;
     juce::Image backdrop, logoImage;
     float inMeter = 0, outMeter = 0, flicker = 0;

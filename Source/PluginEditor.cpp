@@ -885,6 +885,8 @@ FreakEditor::FreakEditor (FreakProcessor& p)
     selectBand (first);
     refreshPresetBox();
     addAndMakeVisible (rebel);
+    addChildComponent (updateBadge);
+    updateBadge.setFont (tex::stencil (13.0f));
     setSize (980, 650);
     startTimerHz (30);
 }
@@ -963,6 +965,7 @@ void FreakEditor::resized()
     eye.setBounds (18, 12, 90, 90);
     badgeArea = { 494, 14, 252, 86 };
     crestArea = { 502, 19, 76, 76 };
+    updateBadge.setBounds (crestArea.getRight() + 6, badgeArea.getY() + 57, badgeArea.getRight() - crestArea.getRight() - 14, 18);   // over "WE MAKE MUSIC"
     presetArea = { 760, 14, 204, 86 };
     presetBox.setBounds (760, 36, 204, 26);
     prevButton.setBounds (760, 70, 28, 24);
