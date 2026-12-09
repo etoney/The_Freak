@@ -197,7 +197,7 @@ int main (int argc, char** argv)
         bool allLoad = true;
         for (int i = 0; i < p.getNumPrograms(); ++i)
         {
-            p.setCurrentProgram (i);
+            p.loadProgram (i);
             allLoad &= p.getCurrentPresetName() == p.getProgramName (i);
         }
         check (allLoad && p.getNumPrograms() >= 8, juce::String (p.getNumPrograms()) + " factory presets load");
@@ -209,7 +209,7 @@ int main (int argc, char** argv)
         for (auto& id : FreakProcessor::linkIds()) idsOk &= p.apvts.getParameter (id) != nullptr;
         check (idsOk && FreakProcessor::linkIds().size() == 51, "link exposes all " + juce::String (FreakProcessor::linkIds().size()) + " band + global controls");
 
-        p.setCurrentProgram (1);
+        p.loadProgram (1);
         setP (p, "b2g", 3.3f);
         p.bandNotes.set (1, "Mud builds up in choruses");
         juce::MemoryBlock mb; p.getStateInformation (mb);
@@ -221,7 +221,7 @@ int main (int argc, char** argv)
         const auto name = juce::String ("zz test ") + juce::String (juce::Random::getSystemRandom().nextInt (100000));
         setP (p, "b5f", 4321.0f); setP (p, "listen", 2);
         const bool saved = p.saveUserPreset (name);
-        p.setCurrentProgram (0);
+        p.loadProgram (0);
         const bool loaded = p.loadUserPreset (FreakProcessor::fileForPresetName (name));
         check (saved && loaded && std::abs (p.apvts.getRawParameterValue ("b5f")->load() - 4321.0f) < 1.0f
                && (int) p.apvts.getRawParameterValue ("listen")->load() == 0, "user preset round trip (and never saves LISTEN)");
@@ -233,7 +233,7 @@ int main (int argc, char** argv)
     {
         FreakProcessor p;
         p.setPlayConfigDetails (2, 2, 48000.0, 512);
-        p.setCurrentProgram (1);   // Master: Polish
+        p.loadProgram (1);   // Master: Polish
         p.bandNotes.set (4, "Harsh 3.8 kHz: jumps 7 dB in the loud parts");
         // feed some music-ish noise so the spectrum and the meters have something to show
         p.prepareToPlay (48000.0, 512);
@@ -263,7 +263,7 @@ int main (int argc, char** argv)
         const auto img2 = ed->createComponentSnapshot (ed->getLocalBounds(), true, 2.0f);
         check (writePng (img2, dir.getChildFile ("gui@2x.png")), "rendered gui@2x.png");
 
-        p.setCurrentProgram (0);
+        p.loadProgram (0);
         fe->selectBand (0);
         for (int i = 0; i < 4; ++i) fe->pumpForSnapshot();
         check (writePng (ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f), dir.getChildFile ("gui_init.png")), "rendered gui_init.png");
