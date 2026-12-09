@@ -58,8 +58,9 @@ BAND CONTROLS (selected band)
                   count as playing; the band lets go about half a second
                   after the sidechain stops. Nothing on the sidechain: the
                   band doesn't move. In the BANDS list a KEY band reads
-                  "KEY 2.83k". In Studio Pro: the sidechain button in The
-                  Freak's window, then pick the vocal track.
+                  "KEY 2.83k". Send the vocal to The Freak's sidechain
+                  input (in most DAWs, a sidechain button or menu in the
+                  plugin window).
   LISTEN ........ hear only what this band is listening to, to find the
                   problem (for a KEY band: the sidechain). Turn it off before
                   you bounce. (Never saved in a preset.)
