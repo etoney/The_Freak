@@ -85,6 +85,8 @@ int main (int argc, char** argv)
         p.setPlayConfigDetails (2, 2, 48000.0, 512);
         check (p.getProgramName (p.getCurrentProgram()) == "Init (All Bands Off)", "opens on Init (All Bands Off)");
         check (p.getLatencySamples() == 0, "zero latency");
+        check (p.apvts.getRawParameterValue ("amount")->load() == 0.0f, "a fresh Freak is pass-through (AMOUNT 0 %)");
+        setP (p, "amount", 100.0f);   // the checks below are about the bands themselves
 
         auto r = render (p, 1.0, 1000.0f, [] (double) { return 0.3f; }, 100.0f, 0.2f);
         double maxDiff = 0;
@@ -150,6 +152,7 @@ int main (int argc, char** argv)
         // dips only while the vocal sings, and keeps its full level between the lines.
         {
             FreakProcessor k;
+            setP (k, "amount", 100.0f);
             check (k.getBusCount (true) == 2 && k.getTotalNumInputChannels() == 4, "a sidechain input for the KEY");
             setP (k, "b4on", 1); setP (k, "b4f", 3000); setP (k, "b4q", 1.4f); setP (k, "b4d", -6); setP (k, "b4t", 10); setP (k, "b4k", 1);
             auto vocal = [] (double t) { return std::fmod (t, 3.0) < 1.5 ? 0.2f * (float) std::sin (juce::MathConstants<double>::twoPi * 3000.0 * t) : 0.0f; };

@@ -11,6 +11,10 @@ misbehaves:
   - Positive DEPTH: the band LIFTS when that range sinks more than THRESHOLD dB
     below its normal level (a mix that goes dull in quiet parts).
 
+Starts as pass-through: a fresh The Freak changes nothing (AMOUNT starts at 0 %) until you
+turn it up or The Master sets it. That way The Master hears your mix as it
+really is when it listens.
+
 "Normal" is the band's own average over the last few seconds, learned while the
 band has something in it. So a band set on a quiet verse still behaves in the
 loud chorus, and silence never makes it lift. Zero latency, stereo linked.
