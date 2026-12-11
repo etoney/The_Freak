@@ -82,7 +82,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout FreakProcessor::createLayout
         p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { bandId (b, "t"), 1 }, n + "Threshold", NormalisableRange<float> (0.0f, 18.0f, 0.1f), 4.0f, dbAttr));
         p.push_back (std::make_unique<AudioParameterBool> (ParameterID { bandId (b, "k"), 1 }, n + "Key", false));
     }
-    p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "amount", 1 }, "Amount", NormalisableRange<float> (0.0f, 200.0f, 0.1f), 100.0f, pctAttr));
+    p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "amount", 1 }, "Amount", NormalisableRange<float> (0.0f, 200.0f, 0.1f), 0.0f, pctAttr));   // pass-through until set
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "speed", 1 }, "Speed", NormalisableRange<float> (0.0f, 100.0f, 0.1f), 50.0f, pctAttr));
     p.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "output", 1 }, "Output", NormalisableRange<float> (-12.0f, 12.0f, 0.1f), 0.0f, dbAttr));
     p.push_back (std::make_unique<AudioParameterChoice> (ParameterID { "listen", 1 }, "Listen",
@@ -210,6 +210,12 @@ void FreakProcessor::loadProgram (int index)
     currentProgram = index;
     currentPresetName = freak::factoryPresets()[(size_t) index].name;
     resetToDefaults();
+    // A fresh insert starts as pass-through (so The Master hears the mix as it is), but the factory
+    // presets were made for the working settings: they start from those.
+    static const std::vector<std::pair<juce::String, float>> presetBase { { "amount", 100.0f } };
+    for (auto& [id, v] : presetBase)
+        if (auto* rp = apvts.getParameter (id))
+            rp->setValueNotifyingHost (rp->convertTo0to1 (v));
     for (auto& [id, v] : freak::factoryPresets()[(size_t) index].values)
         if (auto* rp = apvts.getParameter (id))
             rp->setValueNotifyingHost (rp->convertTo0to1 (v));
